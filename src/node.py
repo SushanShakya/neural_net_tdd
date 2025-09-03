@@ -20,6 +20,16 @@ class Node:
         self.data = -self.data
         return self
 
+    def __pow__(self, n):
+        out = Node(self.data**n, children=set((self, Node(n))), op=f"**{n}")
+
+        def backpropagate():
+            self.gradient += out.gradient * (n * (self.data ** (n - 1)))
+
+        out.backpropagate = backpropagate
+
+        return out
+
     def __add__(self, n):
         v = self.__extract_node(n)
         out = Node(data=self.data + v.data, children=(self, v), op="+")
@@ -81,6 +91,12 @@ class Node:
 
         for child in self.children:
             child.backpropagate_all()
+
+    def reset_gradient(self):
+        self.gradient = 0
+
+    def __repr__(self):
+        return self.__str__()
 
     def __str__(self):
         return f"Node({self.data})"
