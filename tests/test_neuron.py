@@ -13,7 +13,6 @@ class TestNeuron(TestCase):
         l = Neuron(3)
 
         for node in l.weights:
-            print(node)
             self.assertGreaterEqual(node.data, 0)
             self.assertLessEqual(node.data, 1)
 
