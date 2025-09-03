@@ -17,6 +17,11 @@ class TestNeuron(TestCase):
             self.assertGreaterEqual(node.data, 0)
             self.assertLessEqual(node.data, 1)
 
+    def test_parameters(self):
+        l = Neuron(3)
+        parameters = l.parameters()
+        self.assertEqual(len(parameters), 4)
+
 
 class TestNeuronComputation(TestCase):
     def test_compute_with_list_of_literals(self):
