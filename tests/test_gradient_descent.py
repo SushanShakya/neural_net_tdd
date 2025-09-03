@@ -11,13 +11,10 @@ class TestGradientDescent(TestCase):
         GradientDescent(mlp, loss_fn=lambda a, b: Node(1))
 
     def test_parameters(self):
-        def loss_fn(output, expected_output):
-            return sum(map(lambda a: (a[0] - a[1]) ** 2, zip(output, expected_output)))
-
         n = 3
         hidden_layers = [3, 4, 4, 1]
         mlp = MLP(n, hidden_layers)
-        d = GradientDescent(mlp, loss_fn)
+        d = GradientDescent(mlp)
         inputs = [1, 2, 3]
         expected_output = [10]
         parameters = d.parameters(inputs, expected_output)
