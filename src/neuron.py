@@ -12,4 +12,5 @@ class Neuron:
         return [self.bias, *self.weights]
 
     def compute(self, inputs):
-        return self.bias + sum(map(lambda a: a[0] * a[1], zip(inputs, self.weights)))
+        l1 = self.bias + sum(map(lambda a: a[0] * a[1], zip(inputs, self.weights)))
+        return l1.relu()

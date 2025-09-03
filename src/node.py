@@ -95,6 +95,11 @@ class Node:
     def reset_gradient(self):
         self.gradient = 0
 
+    def relu(self):
+        if self.data < 0:
+            self.data = 0
+        return self
+
     def __repr__(self):
         return self.__str__()
 
