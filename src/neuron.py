@@ -1,0 +1,12 @@
+from src.node import Node
+import random
+
+
+class Neuron:
+    def __init__(self, n):
+        self.n = n
+        self.bias = Node(random.uniform(0, 1))
+        self.weights = [Node(random.uniform(0, 1)) for x in range(n)]
+
+    def compute(self, inputs):
+        return self.bias + sum(map(lambda a: a[0] * a[1], zip(inputs, self.weights)))
