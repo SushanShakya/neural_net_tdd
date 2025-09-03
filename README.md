@@ -11,6 +11,12 @@ This project only uses fundamental python libraries for implementation.
 python -m unittest discover
 ```
 
+# Running Individual Test Files
+
+```shell
+python -m unittest tests.test_mlp
+```
+
 # Training Neural Net
 
 ```shell
