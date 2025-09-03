@@ -19,9 +19,9 @@ class MLP:
         for p in self.parameters():
             p.reset_gradient()
 
-    def learn(self, learning_rate=0.001):
+    def learn(self, learning_rate=0.0001):
         for p in self.parameters():
-            p.data += learning_rate * (-p.gradient)
+            p.data += learning_rate * (-1 if p.gradient > 0 else 1)
 
     def compute(self, n):
         inputs = n

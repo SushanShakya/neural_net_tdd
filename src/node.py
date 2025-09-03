@@ -21,7 +21,7 @@ class Node:
         return self
 
     def __pow__(self, n):
-        out = Node(self.data**n, children=set((self, Node(n))), op=f"**{n}")
+        out = Node(self.data**n, children=(self, Node(n)), op=f"**{n}")
 
         def backpropagate():
             self.gradient += out.gradient * (n * (self.data ** (n - 1)))
